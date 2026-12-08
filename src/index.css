@@ -1,0 +1,121 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+:root {
+  color-scheme: light;
+  --bg-primary: #f8fafc;
+  --bg-secondary: #f1f5f9;
+  --text-primary: #0f172a;
+}
+
+html.dark {
+  color-scheme: dark;
+  --bg-primary: #080b11;
+  --bg-secondary: #0f141f;
+  --text-primary: #f8fafc;
+}
+
+html, body {
+  font-family: var(--font-sans);
+  min-height: 100vh;
+  overflow-x: hidden;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+html.dark body {
+  background-color: #080b11;
+  color: #f8fafc;
+  background-image: 
+    radial-gradient(circle at 50% 0%, rgba(59, 130, 246, 0.09) 0%, transparent 55%),
+    radial-gradient(circle at 85% 25%, rgba(139, 92, 246, 0.07) 0%, transparent 45%),
+    radial-gradient(circle at 15% 75%, rgba(16, 185, 129, 0.07) 0%, transparent 45%),
+    radial-gradient(circle at 70% 85%, rgba(244, 63, 94, 0.05) 0%, transparent 40%);
+  background-attachment: fixed;
+}
+
+html:not(.dark) body {
+  background-color: #f4f6fa;
+  color: #0f172a;
+  background-image: 
+    radial-gradient(circle at 50% 0%, rgba(59, 130, 246, 0.12) 0%, transparent 60%),
+    radial-gradient(circle at 85% 20%, rgba(236, 72, 153, 0.08) 0%, transparent 45%),
+    radial-gradient(circle at 15% 70%, rgba(16, 185, 129, 0.09) 0%, transparent 45%),
+    radial-gradient(circle at 75% 85%, rgba(245, 158, 11, 0.08) 0%, transparent 40%);
+  background-attachment: fixed;
+}
+
+/* Custom sleek Apple glass scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+html.dark ::-webkit-scrollbar-track {
+  background: rgba(8, 11, 17, 0.6);
+}
+html:not(.dark) ::-webkit-scrollbar-track {
+  background: rgba(241, 245, 249, 0.6);
+}
+html.dark ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 9999px;
+}
+html:not(.dark) ::-webkit-scrollbar-thumb {
+  background: rgba(15, 23, 42, 0.18);
+  border-radius: 9999px;
+}
+html.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.35);
+}
+html:not(.dark) ::-webkit-scrollbar-thumb:hover {
+  background: rgba(15, 23, 42, 0.35);
+}
+
+/* Native mobile tap behavior & horizontal carousel utility */
+html, body {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Mobile-only (< 1024px) app space optimization — desktop >= 1024px remains 100% untouched */
+@media (max-width: 1023px) {
+  main {
+    overflow-x: hidden;
+    overscroll-behavior-y: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  main > div.space-y-6 > :not(:first-child) {
+    margin-top: 0.75rem;
+  }
+
+  main .space-y-6 > :not(:first-child) {
+    margin-top: 0.875rem;
+  }
+
+  main .gap-6 {
+    gap: 0.75rem;
+  }
+
+  main .rounded-3xl.p-6,
+  main .rounded-3xl.p-5 {
+    padding: 0.875rem;
+    border-radius: 1.125rem;
+  }
+
+  main .rounded-3xl.p-8 {
+    padding: 1rem;
+    border-radius: 1.125rem;
+  }
+}

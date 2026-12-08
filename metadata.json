@@ -1,0 +1,8 @@
+{
+  "name": "Mi Segundo Cerebro 5.0",
+  "description": "Sistema operativo personal y empresarial integral de alto rendimiento basado en 5 dimensiones de crecimiento.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
